@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast | Live Weather App</title>
+  <meta name="description" content="Search any city for live weather and a 5-day forecast. Built with HTML, CSS and vanilla JavaScript using the Open-Meteo API.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="header">
+      <h1>SkyCast</h1>
+      <p class="tagline">Live weather for any city</p>
+    </header>
+
+    <form id="search-form" class="search" role="search">
+      <label for="city-input" class="sr-only">City name</label>
+      <input id="city-input" type="text" placeholder="Search a city, e.g. Hubballi" autocomplete="off" required>
+      <button class="btn primary" type="submit">Search</button>
+      <button class="btn" type="button" id="locate-btn" title="Use my location" aria-label="Use my location">📍</button>
+    </form>
+
+    <div class="toolbar">
+      <div id="recent" class="recent" aria-label="Recent searches"></div>
+      <button id="unit-btn" class="btn small" type="button" aria-label="Switch temperature unit">°C</button>
+    </div>
+
+    <p id="status" class="status" role="status" aria-live="polite">Search for a city to see the weather.</p>
+
+    <section id="weather" class="weather" hidden>
+      <div class="current">
+        <h2 id="place"></h2>
+        <p class="updated" id="updated"></p>
+
+        <div class="now">
+          <span class="icon" id="icon" aria-hidden="true"></span>
+          <span class="temp" id="temp"></span>
+        </div>
+        <p class="desc" id="desc"></p>
+
+        <ul class="stats">
+          <li><span>Feels like</span><strong id="feels"></strong></li>
+          <li><span>Humidity</span><strong id="humidity"></strong></li>
+          <li><span>Wind</span><strong id="wind"></strong></li>
+        </ul>
+      </div>
+
+      <h3 class="forecast-title">5-day forecast</h3>
+      <ul id="forecast" class="forecast"></ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
